@@ -1,4 +1,4 @@
-# 8-inch floppy drive - 50-pin to 34-pin adapter Rev. 2
+# 8-inch floppy drive - 50-pin to 34-pin adapter Rev. 3
 
 > The 50-pin to 34-pin adapter can be used to adapt 8-inch floppy disk drives (using a 50-pin connector) to be controlled by 3.5-inch and 5.25-inch floppy controllers (using a 34-pin connector).
 
@@ -140,12 +140,12 @@ The following list shows some 8-inch floppy drive models and the respective sett
 
 | Model | TGxx signal | TGxx write threshold | TGxx read threshold | Head load signal | Maximum track number<sup>1</sup> | Tested<sup>2</sup> |
 | ----- | ----------- | -------------------- | ------------------- | ---------------- | -------------------- | ------ |
-| Mitsubishi M2896-63 | 0: Use thresholds <sup>4</sup> | 44 | 99 | 0: From [motor enable]  | 76(?) | ❓ |
-| NEC FD1165 | 0: Use thresholds | 44 | 44 | 0: From [motor enable] | 76(?) | ❓ |
+| Mitsubishi M2896-63 | 0: Use thresholds <sup>4</sup> | 44 | 99 | 0: From [motor enable]  | 76(?) | ✅ |
+| NEC FD1165 | 0: Use thresholds | 44 | 44 | 0: From [motor enable] | 76(?) | ✅ |
 | Shugart SA800<br>Shugart SA801 | 0: Use thresholds <sup>3</sup> | 44 | 99 | 0: From [motor enable] <sup>4</sup> | 76(?) | ❓ |
 | Shugart SA810<br>Shugart SA860 | 0: Use thresholds <sup>4</sup> | 44 | 99 | 0: From [motor enable] <sup>4</sup> | 76(?) | ❓ |
 | Shugart SA850<br>Shugart SA851 | 0: Use thresholds <sup>4</sup> | 44 | 99 | 0: From [motor enable] <sup>4</sup> | 76(?) | ❓ |
-| Tandon TM848-1E<br>Tandon TM848-2E | 0: Use thresholds <sup>4</sup> | 44 | 99 | 0: From [motor enable] <sup>4</sup> | 76(?) | ❓ |
+| Tandon TM848-1E<br>Tandon TM848-2E | 0: Use thresholds <sup>4</sup> | 44 | 99 | 0: From [motor enable] <sup>4</sup> | 76(?) | ✅ |
 | Y-E DATA YD-180 | 0: Use thresholds | 44 | 60 | 0: From [motor enable] <sup>4</sup> | 79 | ✅ |
 
 <sup>1</sup> Actual seekable track number; track numbering starts at zero.<br>
@@ -157,50 +157,10 @@ The following list shows some 8-inch floppy drive models and the respective sett
 The schematics and PCB were designed using [KiCad](https://kicad-pcb.org/). The KiCad project is located in the [Schematics & PCB](Schematics%20&%20PCB) folder. 
 
 ### Schematic
-[PDF](Schematics%20&%20PCB/50%20pin%20to%2034%20pin%20Floppy%20Adapter%20v2/50%20pin%20to%2034%20pin%20Floppy%20Adapter.pdf)
-
-[PNG](Schematics%20&%20PCB/50%20pin%20to%2034%20pin%20Floppy%20Adapter%20v2/50%20pin%20to%2034%20pin%20Floppy%20Adapter.png)
+[PDF](Schematics%20&%20PCB/50%20pin%20to%2034%20pin%20Floppy%20Adapter%20v3/50%20pin%20to%2034%20pin%20Floppy%20Adapter.pdf)
 
 ### PCB Gerber files
-[ZIP](Schematics%20&%20PCB/50%20pin%20to%2034%20pin%20Floppy%20Adapter%20v2/pcb.zip)
-
-### PCB manufacturing
-The board has a size of 100mm x 28.5mm, a minimum trace distance of 0.2mm and the minimal drill diameter is 0.4mm.
-There are two layers and a total of 166 holes to drill. All holes, except for the two mounting holes, are plated.
-
-If you are within the EU, you may want to consider choosing AISLER as your PCB manufacturer.
-
-[PCB on AISLER](https://aisler.net/p/LBENFXQV)
-
-### Bill of materials
-| Reference | Component | Housing /<br>Footprint | Type | Quantity |
-| --------- | --------- | ---------------------- | ---- | -------- |
-| C1 | Capacitor 100nF 10V | 0402 | Murata GRM155R61A104JA01D<sup>5</sup> | 1 |
-| C2 | Tantalum Capacitor 10µF 6.3V  | B / EIA-3528-21 | Kemet T491B106K006AT<sup>5</sup>  | 1 |
-| J1 | 34 pin box header | 2 x 17 x 2.54mm | Connfly DS1013-34SSIB1-B-0<sup>5</sup> | 1 |
-| J2 | 4 pin Berg connector | 1 x 4 x 2.54mm | econ connect FK03PN<sup>5</sup> | 1 |
-| J3 | 50 pin box header | 2 x 25 x 2.54mm | Connfly DS1013-50SSIB1-B-0<sup>5</sup> | 1 |
-| ~~J4~~<sup>6</sup> | ~~3 pin header~~ | ~~1 x 3 x 2.54mm~~ | ~~Connfly DS1021-1*3SF1-1~~<sup>5</sup> | ~~1~~ |
-| J5 | 5 pin socket | 1 x 5 x 2.54mm | Connfly DS1023-1*5S21<sup>5</sup> | 1 |
-| R2 | Resistor 22kOhm 1/8W 5% | 0805 | Vishay CRCW080522K0FKEA<sup>5</sup> | 1 |
-| R1, R3-R4 | Resistor 1kOhm 1/8W 5% | 0805 | Vishay CRCW08051K00FKEA<sup>5</sup> | 3 |
-| RN1-RN2, RN5-RN6 | Resistor array 150Ohm 1/16W 5% | 4 x 0603 (1206) convex | Panasonic EXB38V151JV<sup>5</sup> | 4 |
-| SW1 | SMD Push button 6mm x 6mm | 9.5mm x 5.8mm | C&K PTS645SK50SMTR92LFS<sup>5</sup> | 1 |
-| U1 | PIC18 MCU | QFN-28, 6mm x 6mm, pitch 0.65mm | Microchip PIC18F26K22-I/ML | 1 |
-| U2-U3 | BCD to 7-segment decoder | SOP-16, 4.55mm x 10.3mm, pitch 1.27mm | NXP HEF4543B | 2 |
-| U4 | Dual buffer | SOT-363 / SC-70-6 | ON Semi NC7WZ16P6X | 1 |
-| U5-U6 | Seven segment display | 7mm x 15mm | Kingbright KCSA03-101 | 2 |
-| U8 | Dual three-state buffer | VSSOP-8, 2.3mm x 2mm, pitch 0.5mm | ON Semi NC7WZ125K8X | 1 |
-
-<sup>5</sup> Suggestion; Other types may be used. <br>
-<sup>6</sup> Not populated; Pin header may be placed, when needed.
-
-### PCB component placement
-When soldering the components to the PCB, it is recommended to place them in the following order:
-1. Bottom side, hot air: RN1-RN2, RN5-RN6, R2, U2, U3, U8
-2. Top side, hot air: C1, C2, R1, R3, R4, U4, U1
-3. Top side, soldering iron: U5, U6, SW1, J1, J3, J5, J2
-4. Do not populate: J4 (place pin header when needed)
+[ZIP](Schematics%20&%20PCB/50%20pin%20to%2034%20pin%20Floppy%20Adapter%20v3/production/50_pin_to_34_pin_Floppy_Adapter.zip)
 
 
 ## Firmware
